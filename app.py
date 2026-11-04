@@ -1861,6 +1861,21 @@ with app.app_context():
     init_db()
 
 
+# ── Contingência do Drive: fila de envio, reconexão e alerta por e-mail ──────
+# (inserido por aplicar_contingencia_drive.py — ver contingencia-drive.md)
+try:
+    import drive_manager
+
+    if _DRIVE_IMPORT_OK:
+        drive_manager.init(
+            app, drive, DATABASE, UPLOAD_FOLDER, write_lock=globals().get("_write_lock")
+        )
+except Exception:  # a contingência nunca pode impedir o sistema de subir
+    logger.exception(
+        "drive_manager não pôde ser iniciado — o sistema segue sem a contingência do Drive."
+    )
+
+
 def _servir(host="0.0.0.0", port=5000):
     """Waitress (servidor de produção) — uma rota com erro não derruba o processo.
     Se o waitress não estiver instalado, cai para o servidor do Flask."""

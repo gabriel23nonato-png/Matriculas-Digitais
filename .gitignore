@@ -34,3 +34,12 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Cópias de segurança geradas pelo sistema (contêm segredos!)
+*.bak_*
+token.json.*
+client_secret.json.*
+backups/
+reinicios.log
+backup.log
+*.tmp

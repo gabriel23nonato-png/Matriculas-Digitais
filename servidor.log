@@ -4589,3 +4589,22 @@ jinja2.exceptions.UndefinedError: 'None' has no attribute 'id'
 2026-10-28 12:59:15,194 WARNING __main__: Evento do console do Windows: CTRL+C (0)
 2026-10-28 12:59:15,429 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
 2026-10-28 12:59:15,430 WARNING __main__: Processo Python encerrando (atexit).
+2026-11-04 18:31:22,604 WARNING __main__: Drive: ('invalid_client: The provided client secret is invalid.', {'error': 'invalid_client', 'error_description': 'The provided client secret is invalid.'}) — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-11-04 18:31:22,669 INFO drive_manager: drive_manager iniciado (checagem a cada 5 min; e-mail NÃO configurado).
+2026-11-04 18:31:22,782 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-11-04 18:31:22,785 INFO waitress: Serving on http://0.0.0.0:5000
+2026-11-04 18:31:26,112 INFO __main__: → GET /login (de 127.0.0.1)
+2026-11-04 18:31:26,139 INFO __main__: ← GET /login 200 (0.03s)
+2026-11-04 18:31:27,679 INFO __main__: → POST /login (de 127.0.0.1)
+2026-11-04 18:31:27,817 INFO __main__: ← POST /login 302 (0.14s)
+2026-11-04 18:31:27,852 INFO __main__: → GET / (de 127.0.0.1)
+2026-11-04 18:31:27,865 INFO __main__: ← GET / 200 (0.01s)
+2026-11-04 18:31:28,190 ERROR drive_manager: Drive FORA DO AR (auth): RefreshError: ('invalid_client: The provided client secret is invalid.', {'error': 'invalid_client', 'error_description': 'The provided client secret is invalid.'})
+2026-11-04 18:31:28,197 WARNING drive_manager: Drive caiu, mas o e-mail NÃO foi enviado: configure SMTP_HOST e ALERTA_EMAIL_PARA no .env.
+2026-11-04 18:31:42,757 INFO __main__: → GET /admin/drive (de 127.0.0.1)
+2026-11-04 18:31:42,758 INFO __main__: ← GET /admin/drive 308 (0.00s)
+2026-11-04 18:31:42,762 INFO __main__: → GET /admin/drive/ (de 127.0.0.1)
+2026-11-04 18:31:42,780 INFO __main__: ← GET /admin/drive/ 200 (0.02s)
+2026-11-04 18:32:14,118 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-11-04 18:32:15,100 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-11-04 18:32:15,101 WARNING __main__: Processo Python encerrando (atexit).
