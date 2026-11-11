@@ -12,7 +12,6 @@
 {# ── Abas ── #}
 <ul class="nav nav-tabs mb-4 no-print">
   {% for tid, label, icon in [
-        ('dashboard','Dashboard','bi-speedometer2'),
         ('documentos','Documentação','bi-file-earmark-check'),
         ('vacinacao','Vacinação','bi-clipboard2-pulse'),
         ('autorizacoes','Autorizações','bi-person-check'),
@@ -28,98 +27,16 @@
   {% endfor %}
 </ul>
 
-{# ════════════════════════════ DASHBOARD ════════════════════════════ #}
-{% if aba == 'dashboard' %}
-{% set s = stats %}
+{# ════════════════════════════ DOCUMENTAÇÃO (matriz) ════════════════════════════ #}
+{% if aba == 'documentos' %}
 
-<div class="row g-3 mb-4">
-  <div class="col-6 col-md-3">
-    <a href="{{ url_for('documentacao', tab='documentos') }}" class="text-decoration-none">
-      <div class="card border-0 shadow-sm h-100 text-center">
-        <div class="card-body">
-          <div class="text-muted small">Alunos matriculados</div>
-          <div class="fs-2 fw-bold text-primary">{{ s.total_alunos }}</div>
-        </div>
-      </div>
-    </a>
-  </div>
-  <div class="col-6 col-md-3">
-    <a href="{{ url_for('documentacao', tab='documentos', doc_status='completa') }}" class="text-decoration-none">
-      <div class="card border-0 shadow-sm h-100 text-center">
-        <div class="card-body">
-          <div class="text-muted small">Documentação completa</div>
-          <div class="fs-2 fw-bold text-success">{{ s.completos }}</div>
-        </div>
-      </div>
-    </a>
-  </div>
-  <div class="col-6 col-md-3">
-    <a href="{{ url_for('documentacao', tab='documentos', doc_status='pendente') }}" class="text-decoration-none">
-      <div class="card border-0 shadow-sm h-100 text-center">
-        <div class="card-body">
-          <div class="text-muted small">Alunos com pendência</div>
-          <div class="fs-2 fw-bold text-warning">{{ s.pendentes_alunos }}</div>
-        </div>
-      </div>
-    </a>
-  </div>
-  <div class="col-6 col-md-3">
-    <a href="{{ url_for('documentacao', tab='documentos', doc_status='pendente') }}" class="text-decoration-none">
-      <div class="card border-0 shadow-sm h-100 text-center">
-        <div class="card-body">
-          <div class="text-muted small">Total de docs. pendentes</div>
-          <div class="fs-2 fw-bold text-danger">{{ s.total_docs_pendentes }}</div>
-        </div>
-      </div>
-    </a>
-  </div>
-
-  <div class="col-6 col-md-3">
-    <a href="{{ url_for('documentacao', tab='vacinacao', vac_situacao='VENCIDO') }}" class="text-decoration-none">
-      <div class="card border-0 shadow-sm h-100 text-center">
-        <div class="card-body">
-          <div class="text-muted small">Vacinas vencidas</div>
-          <div class="fs-2 fw-bold text-danger">{{ s.vac_vencidas }}</div>
-        </div>
-      </div>
-    </a>
-  </div>
-  <div class="col-6 col-md-3">
-    <a href="{{ url_for('documentacao', tab='vacinacao', vac_situacao='PRÓXIMO DO VENCIMENTO') }}" class="text-decoration-none">
-      <div class="card border-0 shadow-sm h-100 text-center">
-        <div class="card-body">
-          <div class="text-muted small">Vacinas a vencer (30d)</div>
-          <div class="fs-2 fw-bold text-warning">{{ s.vac_proximas }}</div>
-        </div>
-      </div>
-    </a>
-  </div>
-  <div class="col-6 col-md-3">
-    <a href="{{ url_for('documentacao', tab='documentos', doc_campo='doc_laudo') }}" class="text-decoration-none">
-      <div class="card border-0 shadow-sm h-100 text-center">
-        <div class="card-body">
-          <div class="text-muted small">Laudos pendentes</div>
-          <div class="fs-2 fw-bold text-warning">{{ s.laudos_pendentes }}</div>
-        </div>
-      </div>
-    </a>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="card border-0 shadow-sm h-100 text-center" title="Campo 'Autoriza uso de imagem' não preenchido na matrícula">
-      <div class="card-body">
-        <div class="text-muted small">Autorização de imagem pendente</div>
-        <div class="fs-2 fw-bold text-secondary">{{ s.fotos_pendentes }}</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<h6 class="text-muted mb-2">Entrega por documento</h6>
-<div class="row g-3 mb-3">
-  {% for d in s.por_documento %}
+{# ── Entrega por documento (barras de progresso) ── #}
+<h6 class="text-muted mb-2 no-print">Entrega por documento</h6>
+<div class="row g-3 mb-4 no-print">
+  {% for d in stats.por_documento %}
   <div class="col-md-6 col-lg-4">
-    <a href="{{ url_for('documentacao', tab='documentos', doc_campo=d.campo) }}" class="text-decoration-none text-reset">
-      <div class="card border-0 shadow-sm h-100">
+    <a href="{{ url_for('documentacao', tab='documentos', doc_campo=d.campo, _anchor='tabela-documentos') }}" class="text-decoration-none text-reset">
+      <div class="card shadow-sm h-100 {{ 'border-primary border-2' if args.get('doc_campo') == d.campo else 'border-0' }}">
         <div class="card-body py-2 px-3">
           <div class="d-flex justify-content-between small mb-1">
             <span class="fw-semibold">{{ d.label }}</span>
@@ -136,10 +53,6 @@
   </div>
   {% endfor %}
 </div>
-{% endif %}
-
-{# ════════════════════════════ DOCUMENTAÇÃO (matriz) ════════════════════════════ #}
-{% if aba == 'documentos' %}
 
 <form method="get" class="row g-2 mb-3 no-print filtro-doc">
   <input type="hidden" name="tab" value="documentos" />
@@ -193,16 +106,16 @@
   </div>
 </form>
 
-<div class="table-responsive">
+<div class="table-responsive" id="tabela-documentos">
   <table class="table table-striped table-hover align-middle table-sm">
     <thead class="table-primary">
       <tr>
-        <th><a class="text-white text-decoration-none" href="{{ url_for('documentacao', tab='documentos', **dict(args, doc_ordem='nome')) }}">Aluno</a></th>
-        <th><a class="text-white text-decoration-none" href="{{ url_for('documentacao', tab='documentos', **dict(args, doc_ordem='sala')) }}">Sala</a></th>
+        <th><a class="text-white text-decoration-none" href="{{ url_for('documentacao', tab='documentos', **dict(args_url, doc_ordem='nome')) }}">Aluno</a></th>
+        <th><a class="text-white text-decoration-none" href="{{ url_for('documentacao', tab='documentos', **dict(args_url, doc_ordem='sala')) }}">Sala</a></th>
         <th>Nível</th>
         {% for c in campos_upload %}
         <th class="text-center" title="{{ doc_labels.get(c, c) }}">
-          <a class="text-white text-decoration-none" href="{{ url_for('documentacao', tab='documentos', **dict(args, doc_ordem=c)) }}">
+          <a class="text-white text-decoration-none" href="{{ url_for('documentacao', tab='documentos', **dict(args_url, doc_ordem=c)) }}">
             {{ doc_labels.get(c, c)[:12] }}
           </a>
         </th>
@@ -466,7 +379,7 @@
         <td>{{ a.nome_completo }}</td>
         <td>{{ a.sala or '—' }}</td>
         <td>{{ a.nivel or '—' }}</td>
-        <td>{{ 'R$ %.2f'|format(a.contribuicao) if a.contribuicao else '—' }}</td>
+        <td>{{ 'R$ %.2f'|format(a.contribuicao) if a.contribuicao is number and a.contribuicao else '—' }}</td>
         <td>{{ a.tipo_contribuicao if a.tipo_contribuicao and a.tipo_contribuicao != 'NÃO INFORMADO' else '—' }}</td>
       </tr>
       {% else %}

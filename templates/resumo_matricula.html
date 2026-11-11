@@ -97,9 +97,11 @@
       <span class="label">Nome completo</span>{{ aluno.nome_completo }}
     </div>
     <div class="col-2">
-      <span class="label">Data de Nascimento</span>{{ (aluno.data_nascimento |
-      string)[:10] if aluno and aluno.data_nascimento else '' }}
+      <span class="label">Data de Nascimento</span>
+      {{ (aluno.data_nascimento[8:10] ~ '/' ~ aluno.data_nascimento[5:7] ~ '/' ~
+      aluno.data_nascimento[0:4]) if aluno and aluno.data_nascimento else '' }}
     </div>
+
     <!-- <div class="col-2"><span class="label">RA</span>{{ aluno.ra | default('', true) }}</div> -->
     <div class="col-2">
       <span class="label">Nível</span>{{ aluno.nivel | default('', true) }}
@@ -170,11 +172,14 @@
       <span class="label">Telefone 1</span>{{ aluno.telefone1 | default('',
       true) }}
     </div>
-
     <div class="col-2">
+      <span class="label">Bolsa Família</span>{{ aluno.bolsa_familia |
+      default('', true) }}
+    </div>
+    <!-- <div class="col-2">
       <span class="label">Telefone 3</span>{{ aluno.telefone3 | default('',
       true) }}
-    </div>
+    </div> -->
     <div class="col-4">
       <span class="label">Nome do pai</span>{{ aluno.nome_pai | default('',
       true) }}
@@ -189,10 +194,34 @@
       <span class="label">Telefone 2</span>{{ aluno.telefone2 | default('',
       true) }}
     </div>
+    {# NIS só aparece quando a resposta de Bolsa Família não é "NÃO" #}
+    {% if (aluno.bolsa_familia or '') | upper not in ['NÃO', 'NAO'] %}
     <div class="col-2">
-      <span class="label">Telefone 4</span>{{ aluno.telefone4 | default('',
-      true) }}
+      <span class="label">NIS</span>{{ aluno.nis | default('', true) }}
     </div>
+    {% endif %}
+    <!-- <div class="col-2">
+      <span class="label">Telefone 4</span>{{ aluno.telefone4 | default('',
+      true) }} 
+    </div> -->
+    {# Responsável legal: só é impresso se algum campo dele foi preenchido #}
+    {% if tem_resp_legal %}
+    <div class="col-4">
+      <span class="label">Responsável legal</span>{{ aluno.nome_resp_legal |
+      default('', true) }}
+    </div>
+    <div class="col-2">
+      <span class="label">CPF</span>{{ aluno.cpf_resp_legal | default('', true)
+      }}
+    </div>
+    <div class="col-2">
+      <span class="label">RG</span>{{ aluno.rg_resp_legal | default('', true) }}
+    </div>
+    <div class="col-4">
+      <span class="label">Profissão</span>{{ aluno.profissao_resp_legal |
+      default('', true) }}
+    </div>
+    {% endif %}
     <div class="col-4">
       <span class="label">Responsável pela matrícula</span>{{
       aluno.responsavel_matricula | default('', true) }}
@@ -204,13 +233,7 @@
     <div class="col-2">
       <span class="label">E-mail</span>{{ aluno.email_mae | default('', true) }}
     </div>
-    <div class="col-2">
-      <span class="label">Bolsa Família</span>{{ aluno.bolsa_familia |
-      default('', true) }}
-    </div>
-    <div class="col-2">
-      <span class="label">NIS</span>{{ aluno.nis | default('', true) }}
-    </div>
+
     <!-- 
     <div class="col-2 text-center">
       <span class="label"
@@ -293,7 +316,8 @@
     <div class="box" style="height: 60px; margin-top: 8px; margin-bottom: 4px">
       {% if aluno.alergico %}
       <div class="col-12">
-        <span class="label">Alergias:</span>{{ aluno.alergico | default('', true) }}
+        <span class="label">Alergias:</span>{{ aluno.alergico | default('',
+        true) }}
       </div>
       <div class="col-12"></div>
       {% endif %}
@@ -327,8 +351,9 @@
     <div class="col-3">
       <span class="label">Contribuição</span>
       <!-- Aplicando o filtro diretamente na exibição -->
-      {{ aluno.contribuicao | moeda }} {{ aluno.tipo_contribuicao | default('',
-      true) }}
+      {% if (aluno.tipo_contribuicao or '') | lower == 'não contribuiu' %}Não
+      contribuiu{% else %}{{ aluno.contribuicao | moeda }} {{
+      aluno.tipo_contribuicao | default('', true) }}{% endif %}
     </div>
   </div>
 </div>
@@ -374,20 +399,20 @@
         <hr class="border-dark" />
         <strong> Responsável pela matrícula</strong>
       </div>
-    </div>
 
-    <div class="row mt-4 text-center">
-      <div class="col-4">
-        <br />
-        <hr class="border-dark" />
-        <strong>Infantil V - Responsável</strong>
-      </div>
-      <div class="col-4"></div>
+      <div class="row mt-4 text-center">
+        <div class="col-4">
+          <br />
+          <hr class="border-dark" />
+          <strong>Infantil V - Responsável</strong>
+        </div>
+        <div class="col-4"></div>
 
-      <div class="col-4">
-        <br />
-        <hr class="border-dark" />
-        <strong>Responsável pela rematrícula</strong>
+        <div class="col-4">
+          <br />
+          <hr class="border-dark" />
+          <strong>Responsável pela rematrícula</strong>
+        </div>
       </div>
     </div>
   </div>

@@ -118,6 +118,9 @@ CAMPOS_UPLOAD = [
     "doc_comprovante_vacinacao",
     "doc_nis_caixa_tem",
 ]
+# Anexos que só existem em alguns casos (responsável legal). NÃO entram na conta de
+# "documentos pendentes/completos": quem não tem responsável legal não fica pendente.
+CAMPOS_UPLOAD_OPCIONAIS = ["doc_resp_legal", "doc_procuracao"]
 
 CAMPOS_ALUNO = [
     "ra",
@@ -158,6 +161,10 @@ CAMPOS_RESPONSAVEL = [
     "pessoa1",
     "pessoa2",
     "pessoa3",
+    "nome_resp_legal",
+    "profissao_resp_legal",
+    "cpf_resp_legal",
+    "rg_resp_legal",
 ]
 CAMPOS_ENDERECO = ["logradouro", "numero", "bairro", "cidade_end", "estado", "cep"]
 CAMPOS_SAUDE = [
@@ -518,6 +525,8 @@ def init_db():
     _add_col(db, "saude", "validade_vacina", "DATE")
     _add_col(db, "saude", "peso", "REAL")
     _add_col(db, "saude", "altura", "REAL")
+    for col in ("nome_resp_legal", "profissao_resp_legal", "cpf_resp_legal", "rg_resp_legal"):
+        _add_col(db, "responsavel", col, "TEXT")
     for col, tipo in [
         ("campo", "TEXT"),
         ("subpasta", "TEXT"),
@@ -601,12 +610,10 @@ def normalizar(campo: str, valor) -> object:
         return v
 
     if campo in CAMPOS_NUMERICOS:
-        try:
-            return float(v.replace(",", "."))
-        except (ValueError, TypeError):
-            return "N/I"
+        n = _parse_numero(v)
+        return n if n is not None else "N/I"
 
-    if campo in ("cpf_aluno", "cpf_mae", "cpf_pai"):
+    if campo in ("cpf_aluno", "cpf_mae", "cpf_pai", "cpf_resp_legal"):
         return v
 
     CAMPOS_PRESERVAR_CASE = {
@@ -638,6 +645,53 @@ def normalizar(campo: str, valor) -> object:
 
 def form_para_dict(form, campos: list) -> dict:
     return {c: normalizar(c, form.get(c, "")) for c in campos}
+
+
+def _parse_numero(texto):
+    """'50,00' / 'R$ 50,00' / '1.234,50' / '50.5' → float; texto sem número → None."""
+    s = re.sub(r"[^\d,.\-]", "", str(texto))
+    if not s:
+        return None
+    if "," in s:  # formato brasileiro: ponto = milhar, vírgula = decimal
+        s = s.replace(".", "").replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def _num(valor) -> float:
+    """Número para somar: texto como 'N/I' vira 0 em vez de derrubar a tela."""
+    try:
+        return float(valor)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _eh_nao(valor) -> bool:
+    return str(valor or "").strip().casefold() in ("não", "nao")
+
+
+def _tem_valor(valor) -> bool:
+    return str(valor or "").strip().casefold() not in ("", "n/i", "none", "null")
+
+
+def _aplicar_regras_formulario(r: dict, e: dict, m: dict):
+    """Regras de negócio do formulário. Devolve uma mensagem de erro ou None."""
+    # Bolsa Família = NÃO → não há NIS
+    if _eh_nao(r.get("bolsa_familia")):
+        r["nis"] = "N/I"
+    # Não contribuiu → sem valor de contribuição (NULL no banco)
+    if str(m.get("tipo_contribuicao") or "").strip().casefold() == "não contribuiu":
+        m["contribuicao"] = None
+    # CEP: vazio é permitido; se informado, precisa ter exatamente 8 números
+    cep = str(e.get("cep") or "").strip()
+    if cep.casefold() not in ("", "n/i"):
+        d = re.sub(r"\D", "", cep)
+        if len(d) != 8:
+            return "CEP inválido: informe os 8 números do CEP (exemplo: 11440-000). Nada foi salvo."
+        e["cep"] = f"{d[:5]}-{d[5:]}"
+    return None
 
 
 def agora() -> str:
@@ -727,6 +781,7 @@ def _get_aluno_completo(aluno_id):
             r.responsavel_matricula,
             r.telefone1, r.telefone2, r.telefone3, r.telefone4,
             r.bolsa_familia, r.nis, r.pessoa1, r.pessoa2, r.pessoa3,
+            r.nome_resp_legal, r.profissao_resp_legal, r.cpf_resp_legal, r.rg_resp_legal,
             e.logradouro, e.numero, e.bairro, e.cidade, e.estado, e.cep,
             s.tipo_sanguineo, s.alergico, s.diabetico, s.lactose, s.aplv,
             s.plano, s.uniforme, s.calcado, s.observacoes, s.validade_vacina,
@@ -757,7 +812,10 @@ def processar_uploads(aluno_id: int, ano: str, sala: str, nome_aluno: str):
     db = get_db()
     ok = _drive_ativo()
 
-    for campo in CAMPOS_UPLOAD:
+    bolsa_nao = _eh_nao(request.form.get("bolsa_familia"))
+    for campo in CAMPOS_UPLOAD + CAMPOS_UPLOAD_OPCIONAIS:
+        if campo == "doc_nis_caixa_tem" and bolsa_nao:
+            continue  # Bolsa Família = NÃO: não há NIS/Caixa Tem para anexar
         arquivo = request.files.get(campo)
         if not arquivo or not arquivo.filename:
             continue
@@ -871,6 +929,8 @@ def _mapa_documentos_entregues() -> dict:
     )
     mapa = {}
     for l in linhas:
+        if l["campo"] not in CAMPOS_UPLOAD:  # anexos opcionais não contam como entrega
+            continue
         mapa.setdefault(l["aluno_id"], set()).add(l["campo"])
     return mapa
 
@@ -1067,7 +1127,7 @@ def _relatorio_financeiro(args) -> dict:
 
     por_sala, por_nivel, total_geral = {}, {}, 0.0
     for a in alunos:
-        v = a["contribuicao"] or 0
+        v = _num(a["contribuicao"])
         total_geral += v
         s = a["sala"] or "Sem Sala"
         n = a["nivel"] or "NÃO INFORMADO"
@@ -1254,7 +1314,7 @@ def _linhas_export_financeiro(args):
             "nome": a["nome_completo"],
             "sala": a["sala"] or "",
             "nivel": a["nivel"] or "",
-            "valor": a["contribuicao"] or 0,
+            "valor": _num(a["contribuicao"]),
             "tipo": _limpo(a["tipo_contribuicao"]),
         }
         for a in dados["alunos"]
@@ -1354,7 +1414,14 @@ def logout():
 @app.route("/")
 @login_required
 def index():
-    return render_template("index.html")
+    # O dashboard (cards de indicadores) agora vive na tela inicial. Se o cálculo
+    # falhar, a tela inicial continua abrindo (botões de navegação sempre funcionam).
+    try:
+        stats = _stats_dashboard()
+    except Exception:
+        logger.exception("Falha ao calcular os indicadores da tela inicial")
+        stats = None
+    return render_template("index.html", stats=stats)
 
 
 @app.route("/alunos")
@@ -1419,6 +1486,11 @@ def nova_matricula():
         m = form_para_dict(f, CAMPOS_MATRICULA)
         ano_val = normalizar("ano_texto", f.get("ano_matricula", ""))
 
+        erro_regra = _aplicar_regras_formulario(r, e, m)
+        if erro_regra:
+            flash(erro_regra, "danger")
+            return _render_formulario("novo", _form_como_aluno(f), True, [], None)
+
         try:
             with transacao_escrita(db):
                 # Checagem e INSERTs na MESMA transação, sob o lock: o segundo
@@ -1440,8 +1512,9 @@ def nova_matricula():
                     """INSERT INTO responsavel (aluno_id,nome_mae,cpf_mae,rg_mae,uf_rg_mae,
                        expedicao_rg_mae,estado_civil_mae,profissao_mae,email_mae,nome_pai,cpf_pai,rg_pai,
                        profissao_pai,responsavel_matricula,telefone1,telefone2,telefone3,telefone4,
-                       bolsa_familia,nis,pessoa1,pessoa2,pessoa3)
-                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                       bolsa_familia,nis,pessoa1,pessoa2,pessoa3,
+                       nome_resp_legal,profissao_resp_legal,cpf_resp_legal,rg_resp_legal)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     [aluno_id] + list(r.values()),
                 )
                 db.execute(
@@ -1548,6 +1621,16 @@ def editar_matricula(id):
         m = form_para_dict(f, CAMPOS_MATRICULA)
         ano_val = normalizar("ano_texto", f.get("ano_matricula", ""))
 
+        erro_regra = _aplicar_regras_formulario(r, e, m)
+        if erro_regra:
+            flash(erro_regra, "danger")
+            docs = db.execute(
+                "SELECT * FROM documento WHERE aluno_id=? ORDER BY enviado_em DESC", (id,)
+            ).fetchall()
+            return _render_formulario(
+                "editar", _form_como_aluno(f, base=aluno), True, docs, None
+            )
+
         try:
             with transacao_escrita(db):
                 existente = _buscar_duplicado(db, a, ignorar_id=id)
@@ -1564,7 +1647,8 @@ def editar_matricula(id):
                     """UPDATE responsavel SET nome_mae=?,cpf_mae=?,rg_mae=?,uf_rg_mae=?,
                        expedicao_rg_mae=?,estado_civil_mae=?,profissao_mae=?,email_mae=?,nome_pai=?,cpf_pai=?,
                        rg_pai=?,profissao_pai=?,responsavel_matricula=?,telefone1=?,telefone2=?,
-                       telefone3=?,telefone4=?,bolsa_familia=?,nis=?,pessoa1=?,pessoa2=?,pessoa3=?
+                       telefone3=?,telefone4=?,bolsa_familia=?,nis=?,pessoa1=?,pessoa2=?,pessoa3=?,
+                       nome_resp_legal=?,profissao_resp_legal=?,cpf_resp_legal=?,rg_resp_legal=?
                        WHERE aluno_id=?""",
                     list(r.values()) + [id],
                 )
@@ -1723,7 +1807,12 @@ def resumo_matricula(aluno_id):
     aluno = _get_aluno_completo(aluno_id)
     if not aluno:
         return "Aluno não encontrado", 404
-    return render_template("resumo_matricula.html", aluno=aluno)
+    # O bloco "Responsável legal" só é impresso quando algum desses campos foi preenchido.
+    tem_resp_legal = any(
+        _tem_valor(aluno[c])
+        for c in ("nome_resp_legal", "profissao_resp_legal", "cpf_resp_legal", "rg_resp_legal")
+    )
+    return render_template("resumo_matricula.html", aluno=aluno, tem_resp_legal=tem_resp_legal)
 
 
 @app.route("/uploads/<path:arquivo>")
@@ -1741,7 +1830,11 @@ def status_drive():
 @app.route("/documentacao")
 @login_required
 def documentacao():
-    aba = request.args.get("tab", "dashboard")
+    aba = request.args.get("tab", "documentos")
+
+    # O dashboard saiu desta tela e foi para o início; links antigos continuam valendo.
+    if aba == "dashboard":
+        return redirect(url_for("index"))
 
     contexto = dict(
         aba=aba,
@@ -1751,11 +1844,13 @@ def documentacao():
         campos_upload=CAMPOS_UPLOAD,
         doc_labels=DOC_LABELS,
         args=request.args,
+        # Filtros SEM o parâmetro "tab": o template já informa a aba explicitamente
+        # em url_for(..., tab=...). Repassar "tab" duas vezes causava o erro 500.
+        args_url={k: v for k, v in request.args.items() if k != "tab"},
     )
 
-    if aba == "dashboard":
-        contexto["stats"] = _stats_dashboard()
-    elif aba == "documentos":
+    if aba == "documentos":
+        contexto["stats"] = _stats_dashboard()  # cards "Entrega por documento"
         contexto["linhas"] = _matriz_documentos(request.args)
     elif aba == "vacinacao":
         contexto["linhas"] = _relatorio_vacinacao(request.args)
@@ -1859,21 +1954,6 @@ if _DRIVE_IMPORT_OK:
 
 with app.app_context():
     init_db()
-
-
-# ── Contingência do Drive: fila de envio, reconexão e alerta por e-mail ──────
-# (inserido por aplicar_contingencia_drive.py — ver contingencia-drive.md)
-try:
-    import drive_manager
-
-    if _DRIVE_IMPORT_OK:
-        drive_manager.init(
-            app, drive, DATABASE, UPLOAD_FOLDER, write_lock=globals().get("_write_lock")
-        )
-except Exception:  # a contingência nunca pode impedir o sistema de subir
-    logger.exception(
-        "drive_manager não pôde ser iniciado — o sistema segue sem a contingência do Drive."
-    )
 
 
 def _servir(host="0.0.0.0", port=5000):

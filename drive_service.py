@@ -76,6 +76,8 @@ CAMPO_PARA_SUBPASTA = {
     "doc_carteira_vacinacao":    "CARTÃO SUS, CARTEIRA, COMP_VACINA E LAUDO",
     "doc_comprovante_vacinacao": "CARTÃO SUS, CARTEIRA, COMP_VACINA E LAUDO",
     "doc_nis_caixa_tem":       "NIS_CAIXA TEM",
+    "doc_resp_legal":          "RG DO RESPONSÁVEL",
+    "doc_procuracao":          "PROCURAÇÃO_RESP LEGAL",
 }
 
 CAMPO_NOME_DISPLAY = {
@@ -89,6 +91,8 @@ CAMPO_NOME_DISPLAY = {
     "doc_carteira_vacinacao":    "Carteira de vacinação",
     "doc_comprovante_vacinacao": "Comprovante de vacinação",
     "doc_nis_caixa_tem":       "NIS/Caixa Tem",
+    "doc_resp_legal":          "RG do responsável legal",
+    "doc_procuracao":          "Procuração / doc. de responsável legal",
 }
 
 _drive_service   = None  # cache do client já autenticado

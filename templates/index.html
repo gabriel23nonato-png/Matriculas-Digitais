@@ -2,23 +2,134 @@
 {% block titulo %}Início{% endblock %}
 {% block conteudo %}
 
-<div class="text-center mb-4">
-  <h2>Sistema de Matrículas Escolares</h2>
-  <p class="text-muted">Escolha uma das opções abaixo para continuar</p>
-</div>
+<style>
+  /* Barra de botões: fica no topo e acompanha a rolagem da página */
+  .barra-acoes {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: #fff;
+    padding: .6rem 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, .1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+  }
+  /* Celular: botões menores para a barra fixa ocupar menos altura */
+  @media (max-width: 575.98px) {
+    .barra-acoes { padding: .35rem 0; margin-bottom: .75rem; }
+    .barra-acoes .btn { padding: .25rem .6rem; font-size: .85rem; }
+  }
+  /* Card desativado: cinza e sem clique */
+  .card-desativado {
+    background: #e9ecef;
+    opacity: .75;
+    cursor: not-allowed;
+    user-select: none;
+  }
+</style>
 
-<div class="row justify-content-center mt-5">
-     <div class="col-md-3 d-grid gap-3">
-    <a href="{{ url_for('nova_matricula') }}" class="btn btn-success btn-lg">
+<!-- BOTÕES: no topo, sempre visíveis ao rolar -->
+<div id="barra-acoes" class="barra-acoes no-print">
+  <div class="d-flex flex-wrap justify-content-center gap-2">
+    <a href="{{ url_for('nova_matricula') }}" class="btn btn-success">
       📄 Nova Matrícula
     </a>
-    <a href="{{ url_for('listar_alunos') }}" class="btn btn-primary btn-lg">
+    <a href="{{ url_for('listar_alunos') }}" class="btn btn-primary">
       👧🧒 Alunos Matriculados
     </a>
-    <a href="{{ url_for('documentacao') }}" class="btn btn-info btn-lg text-white">
+    <a href="{{ url_for('documentacao') }}" class="btn btn-info text-white">
       <i class="bi bi-folder2-open"></i> Documentação
     </a>
   </div>
 </div>
+
+<div class="text-center mb-4">
+  <h2>Sistema de Matrículas Escolares</h2>
+  <p class="text-muted">Resumo da situação das matrículas</p>
+</div>
+
+{% if stats %}
+<div class="row g-3 mb-4 justify-content-center">
+
+  <div class="col-6 col-md-4 col-xl-2">
+    <a href="{{ url_for('listar_alunos') }}" class="text-decoration-none">
+      <div class="card border-0 shadow-sm h-100 text-center">
+        <div class="card-body">
+          <div class="text-muted small">Alunos matriculados</div>
+          <div class="fs-2 fw-bold text-primary">{{ stats.total_alunos }}</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-6 col-md-4 col-xl-2">
+    <a href="{{ url_for('documentacao', tab='relatorios') }}" class="text-decoration-none">
+      <div class="card border-0 shadow-sm h-100 text-center">
+        <div class="card-body">
+          <div class="text-muted small">Alunos com pendência</div>
+          <div class="fs-2 fw-bold text-warning">{{ stats.pendentes_alunos }}</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-6 col-md-4 col-xl-2">
+    <a href="{{ url_for('documentacao', tab='vacinacao', vac_situacao='VENCIDO') }}" class="text-decoration-none">
+      <div class="card border-0 shadow-sm h-100 text-center">
+        <div class="card-body">
+          <div class="text-muted small">Vacinas vencidas</div>
+          <div class="fs-2 fw-bold text-danger">{{ stats.vac_vencidas }}</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-6 col-md-4 col-xl-2">
+    <a href="{{ url_for('documentacao', tab='vacinacao', vac_situacao='PRÓXIMO DO VENCIMENTO') }}" class="text-decoration-none">
+      <div class="card border-0 shadow-sm h-100 text-center">
+        <div class="card-body">
+          <div class="text-muted small">Vacinas a vencer (30d)</div>
+          <div class="fs-2 fw-bold text-warning">{{ stats.vac_proximas }}</div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- Desativados por enquanto: sem link, sem número -->
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="card border-0 h-100 text-center card-desativado" aria-disabled="true" title="Indisponível por enquanto">
+      <div class="card-body">
+        <div class="text-muted small">Laudos pendentes</div>
+        <div class="fs-2 fw-bold text-secondary">—</div>
+        <div class="small text-secondary">desativado</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6 col-md-4 col-xl-2">
+    <div class="card border-0 h-100 text-center card-desativado" aria-disabled="true" title="Indisponível por enquanto">
+      <div class="card-body">
+        <div class="text-muted small">Autorização de imagem pendente</div>
+        <div class="fs-2 fw-bold text-secondary">—</div>
+        <div class="small text-secondary">desativado</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% else %}
+<div class="alert alert-warning text-center">
+  Não foi possível carregar os indicadores agora. Os botões acima continuam funcionando.
+</div>
+{% endif %}
+
+<script>
+  // Se o menu do topo (base.html) for fixo, a barra de botões para logo abaixo dele.
+  (function () {
+    var nav = document.querySelector(".navbar.fixed-top, .navbar.sticky-top, nav.fixed-top, nav.sticky-top");
+    var barra = document.getElementById("barra-acoes");
+    if (nav && barra) { barra.style.top = nav.getBoundingClientRect().height + "px"; }
+  })();
+</script>
 
 {% endblock %}
