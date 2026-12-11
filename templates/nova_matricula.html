@@ -99,7 +99,7 @@
       <label class="form-label small mb-0">Data de nascimento</label>
       <div id="info-idade" class="badge bg-light text-dark border mb-1" style="font-size:0.75rem; display:none;"></div>
       <input type="date" name="data_nascimento" id="data_nascimento" class="form-control"
-             value="{{ aluno.data_nascimento if aluno else '' }}" />
+             value="{{ (aluno.data_nascimento | string)[:10] if aluno and aluno.data_nascimento and aluno.data_nascimento != 'N/I' else '' }}" />
     </div>
     <div class="col-md-2">
       <label class="form-label small mb-0">Ano de matrícula atual</label>
@@ -107,22 +107,28 @@
              value="{{ aluno.ano if aluno and aluno.ano else ano_atual }}" />
     </div>
 
-    <div class="col-md-3">
-      <label class="form-label small mb-0">RG do aluno (somente números)</label>
-      <input name="rg_aluno" class="form-control"
+    <div class="col-md-2">
+      <label class="form-label small mb-0">RG do aluno</label>
+      <input name="rg_aluno" class="form-control" placeholder="Somente números"
              value="{{ aluno.rg_aluno if aluno else '' }}" />
     </div>
-    <div class="col-md-3">
-      <label class="form-label small mb-0">CPF do aluno (somente números)</label>
-      <input name="cpf_aluno" class="form-control"
+    <!-- Expedição do RG do aluno (grava em aluno.expedicao_rg_aluno) -->
+    <div class="col-md-2">
+      <label class="form-label small">Expd. RG do aluno</label>
+      <input type="date" name="expedicao_rg_aluno" class="form-control"
+             value="{{ (aluno.expedicao_rg_aluno | string)[:10] if aluno and aluno.expedicao_rg_aluno and aluno.expedicao_rg_aluno != 'N/I' else '' }}" />
+    </div>
+    <div class="col-md-2">
+      <label class="form-label small mb-0">CPF do aluno</label>
+      <input name="cpf_aluno" class="form-control" placeholder="Somente números"
              value="{{ aluno.cpf_aluno if aluno else '' }}" />
     </div>
-    <div class="col-md-3">
+    <div class="col-md-2">
       <label class="form-label small mb-0">Cartão SUS</label>
-      <input name="cartao_sus" class="form-control"
+      <input name="cartao_sus" class="form-control" placeholder="Somente números"
              value="{{ aluno.cartao_sus if aluno else '' }}" />
     </div>
-    <div class="col-md-3">
+    <div class="col-md-4">
       <label class="form-label small mb-0">Certidão de nascimento</label>
       <input name="certidao_nascimento" class="form-control"
              value="{{ aluno.certidao_nascimento if aluno else '' }}" />
@@ -177,27 +183,27 @@
     <div class="col-md-2">
       <label class="form-label small mb-0">Data de validade da vacina</label>
       <input type="date" name="validade_vacina" class="form-control"
-             value="{{ aluno.validade_vacina if aluno and aluno.validade_vacina else '' }}" />
+             value="{{ (aluno.validade_vacina | string)[:10] if aluno and aluno.validade_vacina and aluno.validade_vacina != 'N/I' else '' }}" />
     </div>
 
     <div class="col-md-2">
-      <label class="form-label small">Carteira de vacinação:</label>
+      <label class="form-label small mb-0">Carteira de vacinação:</label>
       <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_carteira_vacinacao" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
     </div>
     <div class="col-md-2">
-      <label class="form-label small">Comprovante de vacinação:</label>
+      <label class="form-label small mb-0">Comprovante de vacinação:</label>
       <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_comprovante_vacinacao" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
     </div>
         <div class="col-md-2">
-      <label class="form-label small">RG do aluno:</label>
+      <label class="form-label small mb-0">RG do aluno:</label>
       <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_cpf" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
     </div>
     <div class="col-md-2">
-      <label class="form-label small">Cartão SUS:</label>
+      <label class="form-label small mb-0">Cartão SUS:</label>
       <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_cartao_sus" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
     </div>
     <div class="col-md-2">
-      <label class="form-label small">Certidão de nascimento:</label>
+      <label class="form-label small mb-0">Certidão de nascimento:</label>
       <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_certidao" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
     </div>
   </div>
@@ -211,63 +217,63 @@
 
   <div class="row g-2">
     <div class="col-md-3">
-      <label class="form-label small">Nome do 1º genitor (mãe)</label>
+      <label class="form-label small mb-0">Nome do 1º genitor (mãe)</label>
       <input name="nome_mae" class="form-control" 
              value="{{ aluno.nome_mae if aluno else '' }}" />
     </div>
         <div class="col-md-3">
-          <label class="form-label small">Profissão do 1º genitor</label>
+          <label class="form-label small mb-0">Profissão do 1º genitor</label>
       <input name="profissao_mae" class="form-control" 
              value="{{ aluno.profissao_mae if aluno else '' }}" />
     </div>
         <div class="col-md-2">
-      <label class="form-label small">CPF do 1º genitor</label>
+      <label class="form-label small mb-0">CPF do 1º genitor</label>
       <input name="cpf_mae" class="form-control" 
              value="{{ aluno.cpf_mae if aluno else '' }}" />
     </div>
     <div class="col-md-2">
-      <label class="form-label small">RG do 1º genitor</label>
+      <label class="form-label small mb-0">RG do 1º genitor</label>
       <input name="rg_mae" class="form-control" 
              value="{{ aluno.rg_mae if aluno else '' }}" />
     </div>
         <div class="col-md-2">
-      <label class="form-label small">RG do 1º genitor:</label>
+      <label class="form-label small mb-0">RG do 1º genitor:</label>
       <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_cpf_mae" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
     </div>
     
     <div class="col-md-3">
-      <label class="form-label small">Nome do 2º genitor (pai)</label>
+      <label class="form-label small mb-0">Nome do 2º genitor (pai)</label>
       <input name="nome_pai" class="form-control" 
              value="{{ aluno.nome_pai if aluno else '' }}" />
     </div>
         <div class="col-md-3">
-          <label class="form-label small">Profissão do 2º genitor</label>
+          <label class="form-label small mb-0">Profissão do 2º genitor</label>
       <input name="profissao_pai" class="form-control" 
              value="{{ aluno.profissao_pai if aluno else '' }}" />
     </div>
     <div class="col-md-2">
-      <label class="form-label small">CPF do 2º genitor</label>
+      <label class="form-label small mb-0">CPF do 2º genitor</label>
       <input name="cpf_pai" class="form-control" 
              value="{{ aluno.cpf_pai if aluno else '' }}" />
     </div>
     <div class="col-md-2">
-      <label class="form-label small">RG do 2º genitor</label>
+      <label class="form-label small mb-0">RG do 2º genitor</label>
       <input name="rg_pai" class="form-control" 
              value="{{ aluno.rg_pai if aluno else '' }}" />
     </div>
     <div class="col-md-2">
-      <label class="form-label small">RG do 2º genitor:</label>
+      <label class="form-label small mb-0">RG do 2º genitor:</label>
       <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_cpf_pai" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
     </div>
 
     <div class="col-md-2">
-      <label class="form-label small">Responsável pela matrícula</label>
+      <label class="form-label small mb-0">Responsável pela matrícula</label>
       <input name="responsavel_matricula" class="form-control" placeholder="Parentesco + Nome"
              
              value="{{ aluno.responsavel_matricula if aluno else '' }}" />
     </div>
-    <div class="col-md-1">
-      <label class="form-label small">UF RG do responsável</label>
+    <div class="col-md-2">
+      <label class="form-label small mb-0">UF RG do responsável</label>
       <select name="uf_rg_mae" class="form-select">
         <option value="">Selecione:</option>
         {% for uf in ufs %}
@@ -275,15 +281,8 @@
         {% endfor %}
       </select>
     </div>
-    <!-- Expedição RG da mãe — alteração 6: tipo date -->
     <div class="col-md-2">
-      <label class="form-label small">Expd. RG do responsável</label>
-      <input type="date" name="expedicao_rg_mae" class="form-control"
-             value="{{ aluno.expedicao_rg_mae if aluno else '' }}" />
-    </div>
-
-    <div class="col-md-2">
-      <label class="form-label small">Estado civil do responsável</label>
+      <label class="form-label small mb-0">Estado civil do responsável</label>
       <select name="estado_civil_mae" class="form-select">
         <option value="">Selecione</option>
         {% for op in ['SOLTEIRO(A)','CASADO(A)','DIVORCIADO(A)','VIÚVO(A)','UNIÃO ESTÁVEL','NÃO INFORMADO'] %}
@@ -291,8 +290,8 @@
         {% endfor %}
       </select>
     </div>
-        <div class="col-md-1">
-          <label class="form-label small">Bolsa Família?</label>
+        <div class="col-md-2  ">
+          <label class="form-label small mb-0">Bolsa Família?</label>
       <select name="bolsa_familia" class="form-select">
         <option value="">Selecione:</option>
         <option value="SIM" {{ 'selected' if aluno and aluno.bolsa_familia=='SIM' }}>SIM</option>
@@ -301,13 +300,13 @@
     </div>
     
     <div class="col-md-2">
-      <label class="form-label small">Número do NIS</label>
+      <label class="form-label small mb-0">Número do NIS</label>
       <input name="nis" class="form-control" 
              value="{{ aluno.nis if aluno else '' }}" />
     </div>
     
     <div class="col-md-2">
-      <label class="form-label small">NIS / Print Caixa TEM</label>
+      <label class="form-label small mb-0">NIS / Print Caixa TEM</label>
       <div class="d-flex flex-column gap-1 w-100">
         <div class="d-flex gap-1 align-items-start w-100">
           <input type="file" name="doc_nis_caixa_tem" class="form-control arquivo-selecionado" accept=".pdf,.jpg,.jpeg,.png,.webp" />
@@ -319,62 +318,65 @@
 
     <!-- ── Responsável legal (quando não é o 1º nem o 2º genitor) ── -->
     <div class="col-12 mt-3">
-      <label class="form-label mb-0"><strong>Responsável legal</strong>
+      <label class="form-label mb-0 text-danger"><strong>Responsável legal</strong>
         <!-- <small class="text-muted fw-normal">— preencher somente se o responsável legal não for o 1º nem o 2º genitor</small></label> -->
         <small class="text-danger text-opacity-75 fw-normal">— preencher somente se o responsável legal não for o 1º nem o 2º genitor</small></label>
 
     </div>
     <div class="col-md-3">
-      <label class="form-label small">Nome do responsável legal</label>
+      <label class="form-label small mb-0 text-danger">Nome do responsável legal</label>
       <input name="nome_resp_legal" class="form-control"
              value="{{ aluno.nome_resp_legal if aluno and aluno.nome_resp_legal not in (None, 'N/I') else '' }}" />
     </div>
     <div class="col-md-3">
-      <label class="form-label small">Profissão do responsável legal</label>
+      <label class="form-label small mb-0 text-danger">Profissão do responsável legal</label>
       <input name="profissao_resp_legal" class="form-control"
              value="{{ aluno.profissao_resp_legal if aluno and aluno.profissao_resp_legal not in (None, 'N/I') else '' }}" />
     </div>
     <div class="col-md-2">
-      <label class="form-label small">CPF do responsável legal</label>
+      <label class="form-label small mb-0 text-danger">CPF do responsável legal</label>
       <input name="cpf_resp_legal" class="form-control"
              value="{{ aluno.cpf_resp_legal if aluno and aluno.cpf_resp_legal not in (None, 'N/I') else '' }}" />
     </div>
     <div class="col-md-2">
-      <label class="form-label small">RG do responsável legal</label>
+      <label class="form-label small mb-0 text-danger">RG do responsável legal</label>
       <input name="rg_resp_legal" class="form-control"
              value="{{ aluno.rg_resp_legal if aluno and aluno.rg_resp_legal not in (None, 'N/I') else '' }}" />
     </div>
     <div class="col-md-2">
-      <label class="form-label small">RG do responsável legal:</label>
+      <label class="form-label small mb-0 text-danger">RG do responsável legal:</label>
       <div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_resp_legal" class="form-control arquivo-selecionado" accept=".pdf,.jpg,.jpeg,.png,.webp" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div>
     </div>
-    <div class="col-md-4">
-      <label class="form-label small">Procuração ou documento semelhante:</label>
+    <div class="col-md">
+      <label class="form-label small mb-0 text-danger">Procuração ou documento semelhante: <small class="text-muted">Documento que dê ao responsável o poder de responsável legal (ex.: procuração, termo de guarda ou tutela).</small></label> 
       <div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_procuracao" class="form-control arquivo-selecionado" accept=".pdf,.jpg,.jpeg,.png,.webp" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div>
-      <small class="text-muted">Documento que dê ao responsável o poder de responsável legal (ex.: procuração, termo de guarda ou tutela).</small>
+  </br>
     </div>
 
-    
-    
-    <label class="form-label"><strong>📞 E-mail e Telefones para contato:</strong></label>
+    <label class="form-label"><strong>E-mail e Telefones para contato:</strong></label>
     <div class="col-md-4">
+      <label class="form-label small mb-0">E-mail</label>
       <input name="email_mae" class="form-control" placeholder="E-mail"
              value="{{ aluno.email_mae if aluno else '' }}" />
     </div>
     <div class="col-md-2">
+      <label class="form-label small mb-0">Telefone 1</label>
       <input name="telefone1" class="form-control" placeholder="Telefone 1"
              value="{{ aluno.telefone1 if aluno else '' }}" />
     </div>
     <div class="col-md-2">
+      <label class="form-label small mb-0">Telefone 2</label>
       <input name="telefone2" class="form-control" placeholder="Telefone 2"
              value="{{ aluno.telefone2 if aluno else '' }}" />
     </div>
     <div class="col-md-2">
+      <label class="form-label small mb-0">Telefone 3</label>
       <input class="form-control campo-desativado" placeholder="Telefone 3"
              value="{{ aluno.telefone3 if aluno else '' }}" disabled aria-disabled="true" />
       <input type="hidden" name="telefone3" value="{{ aluno.telefone3 if aluno else '' }}" />
     </div>
     <div class="col-md-2">
+      <label class="form-label small mb-0">Telefone 4</label>
       <input class="form-control campo-desativado" placeholder="Telefone 4"
              value="{{ aluno.telefone4 if aluno else '' }}" disabled aria-disabled="true" />
       <input type="hidden" name="telefone4" value="{{ aluno.telefone4 if aluno else '' }}" />
@@ -425,68 +427,51 @@
       <input name="escola_anterior" class="form-control"
              value="{{ aluno.escola_anterior if aluno else '' }}" />
     </div>
-
-    <!-- <div class="col-md-4">
-      <label class="form-label small mb-0">Pessoa autorizada a retirar o aluno 1 (nome + telefone)</label>
-      <input name="pessoa1" class="form-control" value="{{ aluno.pessoa1 if aluno else '' }}" />
-    </div>
-    <div class="col-md-4">
-      <label class="form-label small mb-0">Pessoa autorizada a retirar o aluno 2 (nome + telefone)</label>
-      <input name="pessoa2" class="form-control" value="{{ aluno.pessoa2 if aluno else '' }}" />
-    </div>
-    <div class="col-md-4">
-      <label class="form-label small mb-0">Pessoa autorizada a retirar o aluno 3 (nome + telefone)</label>
-      <input name="pessoa3" class="form-control" value="{{ aluno.pessoa3 if aluno else '' }}" />
-    </div> -->
   </div>
 
   <!-- Autorizações — alteração 4: pré-selecionadas em SIM -->
-  <div class="mt-3">
-    <label class="fw-bold">PRÁTICA DE EDUCAÇÃO FÍSICA OU AÇÕES ESPORTIVAS</label><br />
-    {% set v_edf = aluno.permite_edfisica if aluno else 'Sim' %}
+</br>
+  <div class="row g-2">
+  <div class="col-md-4 text-center">
+    <label class="fw-bold">PRÁTICA DE EDUCAÇÃO FÍSICA OU<br>AÇÕES ESPORTIVAS</label><br>
+    
     <div class="form-check form-check-inline">
-      <input class="form-check-input" type="radio" name="permite_edfisica" value="Sim"
-             {{ 'checked' if v_edf == 'Sim' }} />
+      <input class="form-check-input" type="radio" name="permite_edfisica" value="Sim" checked="">
       <label class="form-check-label">Sim, autorizo</label>
     </div>
     <div class="form-check form-check-inline">
-      <input class="form-check-input" type="radio" name="permite_edfisica" value="Não"
-             {{ 'checked' if v_edf == 'Não' }} />
+      <input class="form-check-input" type="radio" name="permite_edfisica" value="Não">
       <label class="form-check-label">Não autorizo</label>
     </div>
   </div>
 
-  <div class="mt-2">
-    <label class="fw-bold">USO DE IMAGENS EM REDES SOCIAIS E JORNAIS</label><br />
-    {% set v_fotos = aluno.permite_fotos if aluno else 'Sim' %}
+  <div class="col-md-4 text-center">
+    <label class="fw-bold">USO DE IMAGENS EM<br>REDES SOCIAIS E JORNAIS</label><br>
+    
     <div class="form-check form-check-inline">
-      <input class="form-check-input" type="radio" name="permite_fotos" value="Sim"
-             {{ 'checked' if v_fotos == 'Sim' }} />
+      <input class="form-check-input" type="radio" name="permite_fotos" value="Sim" checked="">
       <label class="form-check-label">Sim, autorizo</label>
     </div>
     <div class="form-check form-check-inline">
-      <input class="form-check-input" type="radio" name="permite_fotos" value="Não"
-             {{ 'checked' if v_fotos == 'Não' }} />
+      <input class="form-check-input" type="radio" name="permite_fotos" value="Não">
       <label class="form-check-label">Não autorizo</label>
     </div>
   </div>
 
-  <div class="mt-2">
-    <label class="fw-bold">PASSEIOS E ATIVIDADES EXTRA-CLASSE</label><br />
-    {% set v_pass = aluno.permite_passeios if aluno else 'Sim' %}
+  <div class="col-md-4 text-center">
+    <label class="fw-bold">PASSEIOS E ATIVIDADES<br>EXTRA-CLASSE</label><br>
     <div class="form-check form-check-inline">
-      <input class="form-check-input" type="radio" name="permite_passeios" value="Sim"
-             {{ 'checked' if v_pass == 'Sim' }} />
+      <input class="form-check-input" type="radio" name="permite_passeios" value="Sim" checked="">
       <label class="form-check-label">Sim, autorizo</label>
     </div>
     <div class="form-check form-check-inline">
-      <input class="form-check-input" type="radio" name="permite_passeios" value="Não"
-             {{ 'checked' if v_pass == 'Não' }} />
+      <input class="form-check-input" type="radio" name="permite_passeios" value="Não">
       <label class="form-check-label">Não autorizo</label>
     </div>
   </div>
+</div>
 
-  <hr />
+<hr />
 
   <!-- ═══════════ 4 ENDEREÇO ═══════════ -->
   <h5 class="titulo mt-2">
@@ -496,40 +481,40 @@
 
   <div class="row g-2">
     <div class="col-md-2">
-      <label class="form-label small">CEP</label>
+      <label class="form-label small mb-0">CEP</label>
       <input name="cep" class="form-control" placeholder="Ex.: 11440-000"
              value="{{ aluno.cep if aluno else '' }}" />
     </div>
     <div class="col-md-3">
-      <label class="form-label small">Logradouro</label>
+      <label class="form-label small mb-0">Logradouro</label>
       <input name="logradouro" class="form-control" placeholder="Rua, Avenida, Travessa..."
              value="{{ aluno.logradouro if aluno else '' }}" />
     </div>
     <div class="col-md-1">
-      <label class="form-label small">Número</label>
+      <label class="form-label small mb-0">Número</label>
       <input name="numero" class="form-control" 
              value="{{ aluno.numero if aluno else '' }}" />
     </div>
     <div class="col-md-2">
-      <label class="form-label small">Bairro</label>
+      <label class="form-label small mb-0">Bairro</label>
       <input name="bairro" class="form-control" 
              value="{{ aluno.bairro if aluno else '' }}" />
     </div>
     <!-- Cidade endereço — alteração 4: pré-preenchida com GUARUJÁ -->
     <div class="col-md-1">
-      <label class="form-label small">Cidade</label>
+      <label class="form-label small mb-0">Cidade</label>
       <input name="cidade_end" class="form-control" 
              value="{{ aluno.cidade if aluno else 'GUARUJÁ' }}" />
     </div>
     <!-- Estado endereço — alteração 4: pré-preenchido com SP -->
     <div class="col-md-1">
-      <label class="form-label small">Estado</label>
+      <label class="form-label small mb-0">Estado</label>
       <input name="estado" class="form-control" 
              value="{{ aluno.estado if aluno else 'SP' }}" />
     </div>
 
     <div class="col-md">
-      <label class="form-label small"><strong>📎 Comprovante de residência:</strong></label>
+      <label class="form-label small mb-0">Comprov. de residência:</label>
       <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_cep" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
     </div>
 
@@ -559,7 +544,7 @@
       <input type="hidden" name="altura" value="{{ aluno.altura if aluno and aluno.altura is not none else '' }}" />
     </div> -->
 
-    <div class="col-md-1">
+    <div class="col-md-2">
       <label class="form-label small mb-0">Nº do uniforme</label>
       <select name="uniforme" class="form-select">
         <option value="">Selecione</option>
@@ -569,7 +554,7 @@
       </select>
     </div>
 
-    <div class="col-md-1">
+    <div class="col-md-2">
       <label class="form-label small mb-0">Nº do calçado</label>
       <select name="calcado" class="form-select">
         <option value="">Selecione</option>
@@ -580,7 +565,7 @@
       </select>
     </div>
 
-    <div class="col-md-1">
+    <div class="col-md-2">
       <label class="form-label small mb-0">Tipo sanguíneo</label>
       <select name="tipo_sanguineo" class="form-select">
         <option value="">Selecione</option>
@@ -590,13 +575,7 @@
       </select>
     </div>
 
-    <div class="col-md-3">
-      <label class="form-label small mb-0">Plano de saúde</label>
-      <input name="plano" class="form-control" 
-             value="{{ aluno.plano if aluno else '' }}" />
-    </div>
-
-    <div class="col-md-1">
+    <div class="col-md-2">
       <label class="form-label small mb-0">Intol. à lactose?</label>
       <select name="lactose" class="form-select">
         <option value="">Selecione</option>
@@ -605,7 +584,7 @@
       </select>
     </div>
 
-    <div class="col-md-1">
+    <div class="col-md-2">
       <label class="form-label small mb-0">APLV?</label>
       <select name="aplv" class="form-select">
         <option value="">Selecione</option>
@@ -614,7 +593,7 @@
       </select>
     </div>
 
-    <div class="col-md-1">
+    <div class="col-md-2">
       <label class="form-label small mb-0">Diabético?</label>
       <select name="diabetico" class="form-select">
         <option value="">Selecione</option>
@@ -623,12 +602,21 @@
       </select>
     </div>
 
-
-    <div class="col-md">
-      <label class="form-label small"><strong>Laudo médico (se houver):</strong></label>
-      <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_laudo" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
-    </br>
+    <div class="col-md-4">
+      <label class="form-label small mb-0">Plano de saúde</label>
+      <input name="plano" class="form-control" 
+             value="{{ aluno.plano if aluno else '' }}" />
     </div>
+
+    <div class="col-md-4">
+      <label class="form-label small mb-0">Comprovante do plano de saúde:</label>
+      <div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_comprovante_plano" class="form-control arquivo-selecionado" accept=".pdf,.jpg,.jpeg,.png,.webp" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label small mb-0">Laudo médico (se houver):</label>
+      <div class="d-flex gap-1 align-items-start"><div class="d-flex flex-column gap-1 w-100"><div class="d-flex gap-1 align-items-start w-100"><input type="file" name="doc_laudo" class="form-control arquivo-selecionado" /><button type="button" class="btn btn-outline-danger btn-limpar-arquivo" title="Limpar arquivo selecionado" aria-label="Limpar arquivo selecionado" disabled><i class="bi bi-trash"></i></button></div><small class="nome-arquivo-selecionado text-muted" aria-live="polite">Nenhum arquivo selecionado</small></div></div>
+      </div>
     
     <div class="col-12">
       <label class="form-label small mb-0">Alergias?</label>

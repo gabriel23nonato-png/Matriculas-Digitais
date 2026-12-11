@@ -5225,3 +5225,239 @@ TypeError: unsupported operand type(s) for +=: 'float' and 'str'
 2026-11-11 00:08:58,646 WARNING __main__: Evento do console do Windows: CTRL+C (0)
 2026-11-11 00:08:58,999 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
 2026-11-11 00:08:58,999 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:17:23,621 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:17:23,835 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:17:23,840 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:17:34,271 INFO __main__: → GET /login (de 127.0.0.1)
+2026-12-11 14:17:34,385 INFO __main__: ← GET /login 200 (0.11s)
+2026-12-11 14:17:34,523 INFO __main__: → GET /login (de 127.0.0.1)
+2026-12-11 14:17:34,525 INFO __main__: ← GET /login 200 (0.00s)
+2026-12-11 14:17:34,732 INFO __main__: → GET /favicon.ico (de 127.0.0.1)
+2026-12-11 14:17:34,733 INFO __main__: ← GET /favicon.ico 404 (0.00s)
+2026-12-11 14:17:38,575 INFO __main__: → POST /login (de 127.0.0.1)
+2026-12-11 14:17:38,585 INFO __main__: ← POST /login 200 (0.01s)
+2026-12-11 14:17:38,638 INFO __main__: → GET /favicon.ico (de 127.0.0.1)
+2026-12-11 14:17:38,639 INFO __main__: ← GET /favicon.ico 404 (0.00s)
+2026-12-11 14:17:39,940 INFO __main__: → POST /login (de 127.0.0.1)
+2026-12-11 14:17:40,234 INFO __main__: ← POST /login 302 (0.29s)
+2026-12-11 14:17:40,247 INFO __main__: → GET / (de 127.0.0.1)
+2026-12-11 14:17:40,312 INFO __main__: ← GET / 200 (0.07s)
+2026-12-11 14:17:40,357 INFO __main__: → GET /favicon.ico (de 127.0.0.1)
+2026-12-11 14:17:40,359 INFO __main__: ← GET /favicon.ico 404 (0.00s)
+2026-12-11 14:17:42,465 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:17:42,472 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:17:42,642 INFO __main__: ← GET /nova_matricula 200 (0.18s)
+2026-12-11 14:32:40,354 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:32:41,107 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 14:32:41,108 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:32:44,215 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:32:44,344 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:32:44,346 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:32:44,484 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:32:44,491 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:32:44,543 INFO __main__: ← GET /nova_matricula 200 (0.06s)
+2026-12-11 14:34:19,346 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:34:19,487 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:34:19,678 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:34:20,287 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 14:34:20,288 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:34:23,038 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:34:23,194 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:34:23,204 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:34:23,555 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:34:23,560 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:34:23,637 INFO __main__: ← GET /nova_matricula 200 (0.08s)
+2026-12-11 14:35:57,840 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:35:58,290 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 14:35:58,291 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:36:00,686 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:36:00,777 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:36:00,780 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:36:01,063 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:36:01,066 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:36:01,115 INFO __main__: ← GET /nova_matricula 200 (0.05s)
+2026-12-11 14:45:38,937 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:45:39,121 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:45:39,291 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:45:39,311 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 14:45:39,315 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:45:42,396 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:45:42,505 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:45:42,507 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:45:42,688 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:45:42,695 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:45:42,781 INFO __main__: ← GET /nova_matricula 200 (0.09s)
+2026-12-11 14:48:33,484 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:48:34,085 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 14:48:34,087 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:48:36,886 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:48:36,988 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:48:36,991 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:48:37,964 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:48:37,971 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:48:38,021 INFO __main__: ← GET /nova_matricula 200 (0.06s)
+2026-12-11 14:53:57,455 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:53:58,409 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 14:53:58,411 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:54:01,719 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:54:01,851 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:54:01,853 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:54:02,456 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:54:02,462 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:54:02,515 INFO __main__: ← GET /nova_matricula 200 (0.06s)
+2026-12-11 14:55:17,873 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:55:18,065 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:55:18,087 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 14:55:18,090 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:55:21,001 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:55:21,124 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:55:21,126 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:55:21,542 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:55:21,549 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:55:21,605 INFO __main__: ← GET /nova_matricula 200 (0.06s)
+2026-12-11 14:56:10,038 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 14:56:10,054 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 14:56:10,056 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 14:56:14,204 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 14:56:14,304 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 14:56:14,306 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 14:56:14,537 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 14:56:14,541 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 14:56:14,619 INFO __main__: ← GET /nova_matricula 200 (0.08s)
+2026-12-11 15:02:51,892 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:02:52,562 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:02:52,564 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:02:54,644 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:02:54,735 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:02:54,737 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:02:55,359 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:02:55,364 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:02:55,418 INFO __main__: ← GET /nova_matricula 200 (0.06s)
+2026-12-11 15:04:44,691 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:04:44,693 INFO __main__: ← GET /nova_matricula 302 (0.00s)
+2026-12-11 15:04:44,697 INFO __main__: → GET /login (de 127.0.0.1)
+2026-12-11 15:04:44,703 INFO __main__: ← GET /login 200 (0.01s)
+2026-12-11 15:07:31,486 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:07:31,626 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:07:31,627 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:07:35,020 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:07:35,116 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:07:35,120 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:07:35,489 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:07:35,495 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:07:35,544 INFO __main__: ← GET /nova_matricula 200 (0.05s)
+2026-12-11 15:10:11,590 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:10:11,717 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:10:11,719 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:10:13,336 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:10:13,416 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:10:13,418 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:10:14,911 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:10:14,914 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:10:14,963 INFO __main__: ← GET /nova_matricula 200 (0.05s)
+2026-12-11 15:11:28,686 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:11:28,857 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:11:28,967 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:11:29,490 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:11:29,491 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:11:31,888 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:11:31,986 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:11:31,988 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:11:32,266 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:11:32,272 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:11:32,325 INFO __main__: ← GET /nova_matricula 200 (0.06s)
+2026-12-11 15:17:25,224 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:17:26,064 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:17:26,067 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:17:28,086 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:17:28,185 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:17:28,187 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:17:28,675 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:17:28,677 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:17:28,728 INFO __main__: ← GET /nova_matricula 200 (0.05s)
+2026-12-11 15:18:27,264 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:18:28,206 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:18:28,207 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:18:29,714 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:18:29,800 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:18:29,802 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:18:30,853 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:18:30,857 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:18:30,908 INFO __main__: ← GET /nova_matricula 200 (0.05s)
+2026-12-11 15:19:25,281 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:19:25,343 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:19:25,345 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:19:27,828 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:19:27,943 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:19:27,957 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:19:28,021 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:19:28,028 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:19:28,096 INFO __main__: ← GET /nova_matricula 200 (0.07s)
+2026-12-11 15:19:54,728 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:19:55,305 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:19:55,307 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:19:57,384 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:19:57,483 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:19:57,485 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:19:57,683 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:19:57,685 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:19:57,770 INFO __main__: ← GET /nova_matricula 200 (0.09s)
+2026-12-11 15:22:09,301 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:22:09,309 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:22:09,331 INFO __main__: ← GET /nova_matricula 200 (0.03s)
+2026-12-11 15:23:59,110 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:23:59,116 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:23:59,120 INFO __main__: ← GET /nova_matricula 200 (0.01s)
+2026-12-11 15:24:50,909 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:24:51,554 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:24:51,555 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:24:54,031 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:24:54,171 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:24:54,178 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:24:55,002 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:24:55,007 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:24:55,059 INFO __main__: ← GET /nova_matricula 200 (0.06s)
+2026-12-11 15:25:55,724 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:25:56,594 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:25:56,596 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:25:58,200 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:25:58,293 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:25:58,296 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:25:58,750 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:25:58,754 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:25:58,803 INFO __main__: ← GET /nova_matricula 200 (0.05s)
+2026-12-11 15:26:27,554 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:26:28,066 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:26:28,068 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:26:29,743 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:26:29,904 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:26:29,908 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:26:30,030 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:26:30,033 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:26:30,094 INFO __main__: ← GET /nova_matricula 200 (0.06s)
+2026-12-11 15:31:37,763 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:31:38,296 WARNING __main__: Evento do console do Windows: CTRL+C (0)
+2026-12-11 15:31:38,316 WARNING __main__: serve() finalizou — o servidor PAROU de atender.
+2026-12-11 15:31:38,317 WARNING __main__: Processo Python encerrando (atexit).
+2026-12-11 15:31:40,740 WARNING __main__: Drive: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive. — app segue sem Drive (uploads vão para o disco local). Rode 'python autenticar_drive.py' para autenticar.
+2026-12-11 15:31:40,910 INFO __main__: Servidor Waitress em http://0.0.0.0:5000
+2026-12-11 15:31:40,912 INFO waitress: Serving on http://0.0.0.0:5000
+2026-12-11 15:31:42,657 INFO __main__: → GET /nova_matricula (de 127.0.0.1)
+2026-12-11 15:31:42,659 WARNING drive_service: Drive indisponível: Nenhum token.json válido encontrado. Rode 'python autenticar_drive.py' (ou o .exe equivalente) UMA vez, fora do servidor Flask, para fazer o login do Drive.
+2026-12-11 15:31:42,752 INFO __main__: ← GET /nova_matricula 200 (0.09s)
+2026-12-11 15:32:24,501 INFO __main__: → GET / (de 127.0.0.1)
+2026-12-11 15:32:24,539 INFO __main__: ← GET / 200 (0.04s)
+2026-12-11 15:32:25,568 INFO __main__: → GET /alunos (de 127.0.0.1)
+2026-12-11 15:32:25,703 INFO __main__: ← GET /alunos 200 (0.13s)
+2026-12-11 15:32:28,082 INFO __main__: → GET /resumo/2 (de 127.0.0.1)
+2026-12-11 15:32:28,155 INFO __main__: ← GET /resumo/2 200 (0.07s)
+2026-12-11 15:34:25,484 INFO __main__: → GET /login (de 127.0.0.1)
+2026-12-11 15:34:25,491 INFO __main__: ← GET /login 302 (0.01s)
+2026-12-11 15:34:25,499 INFO __main__: → GET / (de 127.0.0.1)
+2026-12-11 15:34:25,518 INFO __main__: ← GET / 200 (0.02s)
+2026-12-11 15:34:42,624 INFO __main__: → GET /documentacao (de 127.0.0.1)
+2026-12-11 15:34:42,828 INFO __main__: ← GET /documentacao 200 (0.20s)
+2026-12-11 15:34:45,350 INFO __main__: → GET /alunos (de 127.0.0.1)
+2026-12-11 15:34:45,378 INFO __main__: ← GET /alunos 200 (0.03s)
+2026-12-11 15:34:47,242 INFO __main__: → GET /resumo/3 (de 127.0.0.1)
+2026-12-11 15:34:47,249 INFO __main__: ← GET /resumo/3 200 (0.01s)

@@ -78,6 +78,7 @@ CAMPO_PARA_SUBPASTA = {
     "doc_nis_caixa_tem":       "NIS_CAIXA TEM",
     "doc_resp_legal":          "RG DO RESPONSÁVEL",
     "doc_procuracao":          "PROCURAÇÃO_RESP LEGAL",
+    "doc_comprovante_plano":   "CARTÃO SUS, CARTEIRA, COMP_VACINA E LAUDO",
 }
 
 CAMPO_NOME_DISPLAY = {
@@ -93,6 +94,7 @@ CAMPO_NOME_DISPLAY = {
     "doc_nis_caixa_tem":       "NIS/Caixa Tem",
     "doc_resp_legal":          "RG do responsável legal",
     "doc_procuracao":          "Procuração / doc. de responsável legal",
+    "doc_comprovante_plano":   "Comprovante do plano de saúde",
 }
 
 _drive_service   = None  # cache do client já autenticado

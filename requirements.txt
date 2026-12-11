@@ -6,6 +6,9 @@ python-dotenv
 Flask-Login
 Flask-WTF
 
+# Servidor de produção (python app.py usa o Waitress; sem ele cai no servidor de desenvolvimento do Flask)
+waitress
+
 # Integração com Google Drive (drive_service.py)
 google-auth
 google-auth-oauthlib

@@ -104,7 +104,7 @@ UFS = [
 ]
 
 CAMPOS_NUMERICOS = {"contribuicao", "peso", "altura"}
-CAMPOS_DATA = {"data_nascimento", "expedicao_rg_mae", "validade_vacina"}
+CAMPOS_DATA = {"data_nascimento", "expedicao_rg_aluno", "expedicao_rg_mae", "validade_vacina"}
 
 CAMPOS_UPLOAD = [
     "doc_cpf",
@@ -120,7 +120,7 @@ CAMPOS_UPLOAD = [
 ]
 # Anexos que só existem em alguns casos (responsável legal). NÃO entram na conta de
 # "documentos pendentes/completos": quem não tem responsável legal não fica pendente.
-CAMPOS_UPLOAD_OPCIONAIS = ["doc_resp_legal", "doc_procuracao"]
+CAMPOS_UPLOAD_OPCIONAIS = ["doc_resp_legal", "doc_procuracao", "doc_comprovante_plano"]
 
 CAMPOS_ALUNO = [
     "ra",
@@ -137,13 +137,13 @@ CAMPOS_ALUNO = [
     "certidao_nascimento",
     "rne",
     "gemeo",
+    "expedicao_rg_aluno",
 ]
 CAMPOS_RESPONSAVEL = [
     "nome_mae",
     "cpf_mae",
     "rg_mae",
     "uf_rg_mae",
-    "expedicao_rg_mae",
     "estado_civil_mae",
     "profissao_mae",
     "email_mae",
@@ -527,6 +527,8 @@ def init_db():
     _add_col(db, "saude", "altura", "REAL")
     for col in ("nome_resp_legal", "profissao_resp_legal", "cpf_resp_legal", "rg_resp_legal"):
         _add_col(db, "responsavel", col, "TEXT")
+    # Bancos novos não têm esta coluna (só o banco migrado tinha): cria se faltar
+    _add_col(db, "aluno", "expedicao_rg_aluno", "TEXT")
     for col, tipo in [
         ("campo", "TEXT"),
         ("subpasta", "TEXT"),
@@ -607,7 +609,7 @@ def normalizar(campo: str, valor) -> object:
         return v.lower()
 
     if campo in CAMPOS_DATA:
-        return v
+        return _normalizar_data(v)
 
     if campo in CAMPOS_NUMERICOS:
         n = _parse_numero(v)
@@ -645,6 +647,19 @@ def normalizar(campo: str, valor) -> object:
 
 def form_para_dict(form, campos: list) -> dict:
     return {c: normalizar(c, form.get(c, "")) for c in campos}
+
+
+def _normalizar_data(v):
+    """Datas ficam como AAAA-MM-DD. Aceita 'AAAA-MM-DD HH:MM:SS' (dados importados das
+    fichas) e 'DD/MM/AAAA'; qualquer outro texto (ex.: N/I) passa sem alteração."""
+    s = str(v).strip()
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})(?:[ T].*)?$", s)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    m = re.match(r"^(\d{2})/(\d{2})/(\d{4})$", s)
+    if m:
+        return f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    return s
 
 
 def _parse_numero(texto):
@@ -774,7 +789,7 @@ def _get_aluno_completo(aluno_id):
             a.id, a.ra, a.rm, a.nome_completo, a.data_nascimento,
             a.sexo, a.raca_cor, a.nacionalidade, a.municipio_nascimento,
             a.rg_aluno, a.cpf_aluno, a.cartao_sus, a.certidao_nascimento,
-            a.rne, a.gemeo, a.criado_em,
+            a.rne, a.gemeo, a.criado_em, a.expedicao_rg_aluno,
             r.nome_mae, r.cpf_mae, r.rg_mae, r.uf_rg_mae, r.expedicao_rg_mae,
             r.estado_civil_mae, r.profissao_mae, r.email_mae,
             r.nome_pai, r.cpf_pai, r.rg_pai, r.profissao_pai,
@@ -1502,19 +1517,19 @@ def nova_matricula():
                 db.execute(
                     """INSERT INTO aluno (ra,rm,nome_completo,data_nascimento,sexo,raca_cor,
                        nacionalidade,municipio_nascimento,rg_aluno,cpf_aluno,
-                       cartao_sus,certidao_nascimento,rne,gemeo)
-                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                       cartao_sus,certidao_nascimento,rne,gemeo,expedicao_rg_aluno)
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     list(a.values()),
                 )
                 aluno_id = db.execute("SELECT last_insert_rowid()").fetchone()[0]
 
                 db.execute(
                     """INSERT INTO responsavel (aluno_id,nome_mae,cpf_mae,rg_mae,uf_rg_mae,
-                       expedicao_rg_mae,estado_civil_mae,profissao_mae,email_mae,nome_pai,cpf_pai,rg_pai,
+                       estado_civil_mae,profissao_mae,email_mae,nome_pai,cpf_pai,rg_pai,
                        profissao_pai,responsavel_matricula,telefone1,telefone2,telefone3,telefone4,
                        bolsa_familia,nis,pessoa1,pessoa2,pessoa3,
                        nome_resp_legal,profissao_resp_legal,cpf_resp_legal,rg_resp_legal)
-                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                     [aluno_id] + list(r.values()),
                 )
                 db.execute(
@@ -1640,12 +1655,12 @@ def editar_matricula(id):
                 db.execute(
                     """UPDATE aluno SET ra=?,rm=?,nome_completo=?,data_nascimento=?,sexo=?,
                        raca_cor=?,nacionalidade=?,municipio_nascimento=?,rg_aluno=?,cpf_aluno=?,
-                       cartao_sus=?,certidao_nascimento=?,rne=?,gemeo=? WHERE id=?""",
+                       cartao_sus=?,certidao_nascimento=?,rne=?,gemeo=?,expedicao_rg_aluno=? WHERE id=?""",
                     list(a.values()) + [id],
                 )
                 db.execute(
                     """UPDATE responsavel SET nome_mae=?,cpf_mae=?,rg_mae=?,uf_rg_mae=?,
-                       expedicao_rg_mae=?,estado_civil_mae=?,profissao_mae=?,email_mae=?,nome_pai=?,cpf_pai=?,
+                       estado_civil_mae=?,profissao_mae=?,email_mae=?,nome_pai=?,cpf_pai=?,
                        rg_pai=?,profissao_pai=?,responsavel_matricula=?,telefone1=?,telefone2=?,
                        telefone3=?,telefone4=?,bolsa_familia=?,nis=?,pessoa1=?,pessoa2=?,pessoa3=?,
                        nome_resp_legal=?,profissao_resp_legal=?,cpf_resp_legal=?,rg_resp_legal=?
